@@ -207,40 +207,6 @@
   }
   .detail-value a:hover { text-decoration: underline; }
 
-  /* HIGHLIGHT BOX */
-  .highlight-box {
-    background: linear-gradient(135deg, #fff1de, #ffeccb);
-    border: 2px dashed var(--orange);
-    border-radius: var(--radius);
-    padding: 20px 24px;
-    margin-top: 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 10px;
-  }
-
-  .highlight-box .bike-img {
-    width: 230px;
-    height: auto;
-    display: block;
-    animation: bounce-up 2.2s ease-in-out infinite;
-  }
-
-  .highlight-box h3 {
-    font-size: 17px;
-    font-weight: 900;
-    color: var(--mud);
-    margin-bottom: 2px;
-  }
-
-  .highlight-box p {
-    font-size: 14px;
-    color: #8a5a2b;
-    font-weight: 700;
-  }
-
   /* WHAT TO WEAR */
   .wear-grid {
     display: grid;
@@ -287,6 +253,44 @@
     font-weight: 800;
     text-align: center;
   }
+
+  /* GIFT LINK */
+  .gift-note {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .gift-note strong { color: var(--orange-dark); }
+
+  .gift-link-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--blue-light);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    text-decoration: none;
+    color: var(--navy);
+    font-weight: 700;
+    transition: transform 0.15s;
+    border: 2px solid rgba(47,128,237,0.3);
+    text-align: center;
+  }
+  .gift-link-box:hover { transform: translateY(-2px); }
+
+  .gift-link-box .star-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+    animation: pulse-grow 2s ease-in-out infinite;
+  }
+
+  .gift-link-box .gift-text h3 { font-size: 16px; font-weight: 900; margin-bottom: 2px; }
+  .gift-link-box .gift-text p { font-size: 13px; color: #2a5d9a; font-weight: 700; }
 
   /* RSVP FORM */
   .rsvp-form { display: flex; flex-direction: column; gap: 16px; }
@@ -503,7 +507,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .bubble-field { display: none; }
-    .card-title .emoji, .hero-icons span, .countdown-wrap, .highlight-box .bike-img { animation: none; }
+    .card-title .emoji, .hero-icons span, .countdown-wrap, .gift-link-box .star-icon { animation: none; }
   }
 
   /* COUNTDOWN */
@@ -689,57 +693,6 @@
       </div>
     </div>
 
-    <div class="highlight-box">
-      <svg class="bike-img" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cartoon BMX bike">
-        <!-- mud splats -->
-        <ellipse cx="95" cy="156" rx="30" ry="5" fill="#8a5a2b" opacity="0.5"/>
-        <ellipse cx="235" cy="156" rx="30" ry="5" fill="#8a5a2b" opacity="0.5"/>
-        <circle cx="38" cy="140" r="4" fill="#8a5a2b" opacity="0.6"/>
-        <circle cx="50" cy="132" r="3" fill="#8a5a2b" opacity="0.6"/>
-        <!-- rear wheel -->
-        <circle cx="95" cy="118" r="36" fill="none" stroke="#1d1d1d" stroke-width="8"/>
-        <circle cx="95" cy="118" r="30" fill="none" stroke="#c9c9c9" stroke-width="2"/>
-        <g stroke="#9a9a9a" stroke-width="1.5"><line x1="95" y1="88" x2="95" y2="148"/><line x1="65" y1="118" x2="125" y2="118"/><line x1="74" y1="97" x2="116" y2="139"/><line x1="116" y1="97" x2="74" y2="139"/></g>
-        <circle cx="95" cy="118" r="5" fill="#555"/>
-        <!-- front wheel -->
-        <circle cx="235" cy="118" r="36" fill="none" stroke="#1d1d1d" stroke-width="8"/>
-        <circle cx="235" cy="118" r="30" fill="none" stroke="#c9c9c9" stroke-width="2"/>
-        <g stroke="#9a9a9a" stroke-width="1.5"><line x1="235" y1="88" x2="235" y2="148"/><line x1="205" y1="118" x2="265" y2="118"/><line x1="214" y1="97" x2="256" y2="139"/><line x1="256" y1="97" x2="214" y2="139"/></g>
-        <circle cx="235" cy="118" r="5" fill="#555"/>
-        <!-- frame -->
-        <g stroke="#ff7a1a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M95 118 L165 118"/>
-          <path d="M95 118 L148 78"/>
-          <path d="M165 118 L148 78"/>
-          <path d="M148 78 L218 74"/>
-          <path d="M165 118 L218 82"/>
-        </g>
-        <!-- fork -->
-        <path d="M220 66 L235 118" stroke="#12355b" stroke-width="7" stroke-linecap="round"/>
-        <!-- seat post and seat -->
-        <path d="M148 78 L142 64" stroke="#555" stroke-width="6" stroke-linecap="round"/>
-        <path d="M122 62 Q142 54 160 62 L158 68 Q140 64 124 69 Z" fill="#2b2b2b"/>
-        <!-- stem and handlebars -->
-        <path d="M220 66 L214 44" stroke="#555" stroke-width="6" stroke-linecap="round"/>
-        <path d="M200 40 L214 44 L228 32" stroke="#12355b" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="200" cy="40" r="5" fill="#2b2b2b"/>
-        <circle cx="229" cy="32" r="5" fill="#2b2b2b"/>
-        <!-- number plate -->
-        <circle cx="244" cy="58" r="13" fill="#ffffff" stroke="#12355b" stroke-width="3"/>
-        <text x="244" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="16" fill="#12355b">7</text>
-        <!-- chainring, crank and pedals -->
-        <circle cx="165" cy="118" r="11" fill="none" stroke="#999" stroke-width="3"/>
-        <circle cx="165" cy="118" r="4" fill="#555"/>
-        <path d="M165 118 L178 138" stroke="#555" stroke-width="5" stroke-linecap="round"/>
-        <rect x="170" y="138" width="20" height="6" rx="2" fill="#2b2b2b"/>
-        <path d="M165 118 L152 98" stroke="#555" stroke-width="5" stroke-linecap="round"/>
-        <rect x="142" y="94" width="20" height="6" rx="2" fill="#2b2b2b"/>
-        <!-- rear peg -->
-        <rect x="88" y="116" width="14" height="5" rx="2" fill="#bbb"/>
-      </svg>
-      <h3>BMX bikes, baseballs and footballs!</h3>
-      <p>Bring a glove, a ball or just your energy. Park games are on!</p>
-    </div>
   </div>
 
   <!-- WHAT TO WEAR -->
@@ -771,6 +724,20 @@
     <div id="weather-content">
       <div class="weather-loading">Fetching the forecast...</div>
     </div>
+  </div>
+
+  <!-- GIFT WISHLIST -->
+  <div class="card reveal">
+    <div class="card-title"><span class="emoji pulse">🎁</span> Nolan's Wish List</div>
+    <p class="gift-note"><strong>Gifts are NOT necessary.</strong> Your presence is the best present! But if you'd like gift ideas, Nolan has a list.</p>
+    <a href="https://docs.google.com/document/d/1tTWKGF3bu44cZYFiFvnv737J7Tun4E1IFZo1PtRhyxM/edit?tab=t.0#heading=h.hn2v61ywdm4e" target="_blank" rel="noopener" class="gift-link-box">
+      <span class="star-icon">🌟</span>
+      <div class="gift-text">
+        <h3>View Nolan's Wish List</h3>
+        <p>Optional gift ideas →</p>
+      </div>
+      <span class="star-icon">🌟</span>
+    </a>
   </div>
 
   <!-- RSVP -->
