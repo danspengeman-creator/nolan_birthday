@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nolan's 7th Birthday Park Day! 🏍️</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #ff7a1a;
+    --orange-dark: #d85f00;
+    --orange-light: #ffe8d2;
+    --navy: #12355b;
+    --blue: #2f80ed;
+    --blue-light: #dcebff;
+    --mud: #6b4423;
+    --mud-light: #f1e4d3;
+    --grass: #3aa655;
+    --grass-light: #dff4e4;
+    --yellow: #ffd23f;
+    --white: #ffffff;
+    --bg: #fff8ef;
+    --text: #1c2a3a;
+    --text-muted: #5d6b7a;
+    --radius: 20px;
+    --radius-lg: 32px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(255,122,26,0.09) 0%, transparent 50%),
+      radial-gradient(circle at 90% 10%, rgba(47,128,237,0.09) 0%, transparent 50%),
+      radial-gradient(circle at 50% 85%, rgba(107,68,35,0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 56px 20px 40px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--blue-light);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Bangers', cursive;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    font-size: clamp(44px, 9vw, 78px);
+    line-height: 1.05;
+    color: var(--navy);
+    text-shadow: 3px 3px 0 rgba(255,122,26,0.35);
+    margin-bottom: 8px;
+  }
+
+  .hero h1 span {
+    color: var(--orange);
+    display: block;
+    font-size: clamp(36px, 7.5vw, 62px);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-top: 12px;
+    margin-bottom: 18px;
+  }
+
+  .hero-icons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    font-size: 34px;
+    margin-bottom: 6px;
+  }
+
+  .hero-icons span {
+    display: inline-block;
+    animation: bounce-up 2.2s ease-in-out infinite;
+  }
+  .hero-icons span:nth-child(2) { animation-delay: 0.3s; }
+  .hero-icons span:nth-child(3) { animation-delay: 0.6s; }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    border: 2px solid rgba(255,122,26,0.15);
+    box-shadow: 0 4px 24px rgba(18,53,91,0.07);
+  }
+
+  .card-title {
+    font-family: 'Bangers', cursive;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    font-size: 28px;
+    color: var(--navy);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .card-title .emoji {
+    font-size: 28px;
+    display: inline-block;
+    animation: wiggle 2.4s ease-in-out infinite;
+  }
+  .card-title .emoji.spin { animation: spin-bob 3s ease-in-out infinite; }
+  .card-title .emoji.pulse { animation: pulse-grow 2s ease-in-out infinite; }
+  .card-title .emoji.bounce { animation: bounce-up 2s ease-in-out infinite; }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-12deg); }
+    40% { transform: rotate(12deg); }
+    60% { transform: rotate(-6deg); }
+    80% { transform: rotate(6deg); }
+  }
+  @keyframes spin-bob {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    30% { transform: translateY(-6px) rotate(15deg); }
+    70% { transform: translateY(-3px) rotate(-10deg); }
+  }
+  @keyframes pulse-grow {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+  }
+  @keyframes bounce-up {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* DETAILS GRID */
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    text-align: center;
+  }
+
+  .detail-item {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    border: 1.5px solid rgba(255,122,26,0.2);
+  }
+
+  .detail-label {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .detail-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .detail-value a {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 800;
+  }
+  .detail-value a:hover { text-decoration: underline; }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: linear-gradient(135deg, #fff1de, #ffeccb);
+    border: 2px dashed var(--orange);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .highlight-box .bike-img {
+    width: 230px;
+    height: auto;
+    display: block;
+    animation: bounce-up 2.2s ease-in-out infinite;
+  }
+
+  .highlight-box h3 {
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--mud);
+    margin-bottom: 2px;
+  }
+
+  .highlight-box p {
+    font-size: 14px;
+    color: #8a5a2b;
+    font-weight: 700;
+  }
+
+  /* WHAT TO WEAR */
+  .wear-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+  }
+
+  .wear-item {
+    background: var(--mud-light);
+    border: 1.5px solid rgba(107,68,35,0.2);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    text-align: center;
+  }
+
+  .wear-item .wear-icon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .wear-item h3 {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--mud);
+    margin-bottom: 4px;
+  }
+
+  .wear-item p {
+    font-size: 13px;
+    font-weight: 700;
+    color: #7d5a3a;
+    line-height: 1.4;
+  }
+
+  .mud-note {
+    margin-top: 16px;
+    background: var(--grass-light);
+    border: 1.5px solid rgba(58,166,85,0.35);
+    color: #1f6a35;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  /* RSVP FORM */
+  .rsvp-form { display: flex; flex-direction: column; gap: 16px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 520px) {
+    .form-row { grid-template-columns: 1fr; }
+    .card { padding: 22px 20px; }
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  .form-group label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 12px 16px;
+    border: 2px solid rgba(255,122,26,0.28);
+    border-radius: var(--radius);
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--orange);
+    background: white;
+  }
+
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  /* BUTTONS */
+  .btn-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 520px) { .btn-group { grid-template-columns: 1fr; } }
+
+  .btn {
+    padding: 16px 20px;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-yes {
+    background: var(--orange);
+    color: white;
+    box-shadow: 0 4px 16px rgba(255,122,26,0.4);
+  }
+  .btn-yes:hover {
+    background: var(--orange-dark);
+    box-shadow: 0 6px 20px rgba(216,95,0,0.45);
+    transform: translateY(-2px);
+  }
+
+  .btn-no {
+    background: white;
+    color: var(--text-muted);
+    border: 2px solid rgba(0,0,0,0.1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .btn-no:hover { background: #f5f5f5; transform: translateY(-2px); }
+
+  .btn.loading { opacity: 0.7; pointer-events: none; }
+
+  /* EMAIL SECTION */
+  .email-row { display: flex; gap: 12px; }
+  .email-row input { flex: 1; }
+
+  .btn-email {
+    background: var(--blue);
+    color: white;
+    box-shadow: 0 4px 16px rgba(47,128,237,0.3);
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .btn-email:hover { background: #1f66c9; transform: translateY(-2px); }
+
+  @media (max-width: 520px) {
+    .email-row { flex-direction: column; }
+    .btn-email { white-space: normal; width: 100%; }
+  }
+
+  /* CALENDAR BUTTONS */
+  .calendar-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    justify-content: center;
+  }
+
+  .btn-cal {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  .btn-cal:hover { transform: translateY(-1px); opacity: 0.9; }
+  .btn-gcal { background: #4285f4; color: white; }
+  .btn-ical { background: #555; color: white; }
+
+  /* STATUS MESSAGE */
+  .status-msg {
+    display: none;
+    padding: 14px 20px;
+    border-radius: var(--radius);
+    font-weight: 800;
+    font-size: 15px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .status-msg.success { background: #d4f5e2; color: #1a6b3a; border: 1.5px solid #6fd0a0; }
+  .status-msg.error { background: #fde8e8; color: #9b1c1c; border: 1.5px solid #f5a0a0; }
+
+  .submitted-banner {
+    display: none;
+    background: linear-gradient(135deg, #ffe8d2, #dcebff);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    text-align: center;
+    border: 2px solid rgba(255,122,26,0.25);
+  }
+  .submitted-banner .big-emoji { font-size: 64px; display: block; margin-bottom: 12px; }
+  .submitted-banner h2 {
+    font-family: 'Bangers', cursive;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    font-size: 36px;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .submitted-banner p { color: var(--text-muted); font-size: 16px; font-weight: 700; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* FALLING SPORTS ICONS AND CONFETTI */
+  .bubble-field {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    top: -40px;
+    animation: confetti-fall linear infinite;
+    opacity: 0;
+  }
+
+  .confetti-piece.icon { line-height: 1; }
+
+  @keyframes confetti-fall {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    8% { opacity: 0.9; }
+    50% { transform: translateY(55vh) translateX(var(--drift, 30px)) rotate(var(--rot, 180deg)); }
+    92% { opacity: 0.8; }
+    100% { transform: translateY(115vh) translateX(calc(var(--drift, 30px) * 2)) rotate(var(--rot2, 360deg)); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bubble-field { display: none; }
+    .card-title .emoji, .hero-icons span, .countdown-wrap, .highlight-box .bike-img { animation: none; }
+  }
+
+  /* COUNTDOWN */
+  .countdown-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+    background: white;
+    border: 2px solid rgba(255,122,26,0.25);
+    border-radius: 999px;
+    padding: 14px 28px;
+    box-shadow: 0 4px 16px rgba(18,53,91,0.08);
+    animation: countdown-pulse 2.5s ease-in-out infinite;
+  }
+
+  .countdown-number {
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--orange-dark);
+    line-height: 1;
+  }
+
+  .countdown-text {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-align: left;
+    line-height: 1.2;
+  }
+
+  .countdown-text .small {
+    display: block;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+
+  @keyframes countdown-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+
+  .countdown-done {
+    font-family: 'Bangers', cursive;
+    letter-spacing: 0.04em;
+    font-size: 32px;
+    color: var(--orange-dark);
+    margin-top: 16px;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* WEATHER CARD */
+  .weather-card {
+    background: linear-gradient(135deg, #e3f0ff 0%, #d3e6fb 100%);
+    border: 2px solid rgba(47,128,237,0.25);
+    border-radius: var(--radius-lg);
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 24px rgba(47,128,237,0.1);
+    text-align: center;
+  }
+
+  .weather-header {
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--navy);
+    margin-bottom: 14px;
+  }
+
+  .weather-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .weather-icon-large { font-size: 56px; line-height: 1; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.1)); }
+  .weather-temp-block { text-align: left; }
+  .weather-condition { font-size: 18px; font-weight: 900; color: var(--navy); margin-bottom: 2px; }
+  .weather-hi-lo { font-size: 14px; font-weight: 800; color: #2a5d9a; }
+  .weather-hi-lo span { color: var(--orange-dark); }
+
+  .weather-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .weather-stat {
+    background: rgba(255,255,255,0.7);
+    border-radius: 12px;
+    padding: 10px 8px;
+  }
+
+  .weather-stat-label {
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+
+  .weather-stat-value { font-size: 15px; font-weight: 900; color: var(--navy); }
+  .weather-loading { color: #2a5d9a; font-size: 14px; font-weight: 700; padding: 16px 0; }
+  .weather-note { font-size: 11px; color: #3f6fa8; font-weight: 700; margin-top: 12px; opacity: 0.85; }
+
+  @media (max-width: 520px) {
+    .weather-stats { gap: 8px; }
+    .weather-stat-value { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bubble-field" id="bubble-field"></div>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">You're Invited!</div>
+    <div class="hero-icons"><span>🏍️</span><span>⚾</span><span>🏈</span></div>
+    <h1>
+      Nolan's 7th Birthday
+      <span>Park Day!</span>
+    </h1>
+    <p class="hero-sub">Sunday, December 20th, 2026 &nbsp;|&nbsp; Shark River Park</p>
+
+    <div id="countdown-container">
+      <div class="countdown-wrap" id="countdown-wrap">
+        <span class="countdown-number" id="cd-days">--</span>
+        <span class="countdown-text">
+          <span class="small">Get Ready!</span>
+          The party is in <span id="cd-days-word">--</span> days!
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARTY DETAILS -->
+  <div class="card reveal">
+    <div class="card-title"><span class="emoji">🎉</span> Party Details</div>
+    <div class="details-grid">
+      <div class="detail-item">
+        <div class="detail-label">Date</div>
+        <div class="detail-value">Sunday, December 20th, 2026</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Time</div>
+        <div class="detail-value">11:00 AM to 3:00 PM</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Location</div>
+        <div class="detail-value">
+          <a href="https://maps.google.com/?q=Shark+River+Park+1101+Schoolhouse+Road+Wall+NJ+07753" target="_blank" rel="noopener">
+            📍 Shark River Park<br>1101 Schoolhouse Road<br>Wall, NJ 07753
+          </a>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Vibe</div>
+        <div class="detail-value">🌲 A fun day hanging out at the park!</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Food</div>
+        <div class="detail-value">🍕 Food will be provided!</div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <svg class="bike-img" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cartoon dirt bike">
+        <!-- mud splats -->
+        <ellipse cx="40" cy="150" rx="26" ry="6" fill="#8a5a2b" opacity="0.55"/>
+        <ellipse cx="250" cy="152" rx="34" ry="6" fill="#8a5a2b" opacity="0.55"/>
+        <circle cx="20" cy="132" r="4" fill="#8a5a2b" opacity="0.6"/>
+        <circle cx="32" cy="124" r="3" fill="#8a5a2b" opacity="0.6"/>
+        <!-- rear wheel -->
+        <circle cx="68" cy="118" r="34" fill="#1d1d1d"/>
+        <circle cx="68" cy="118" r="24" fill="#d9d9d9"/>
+        <circle cx="68" cy="118" r="8" fill="#555"/>
+        <g stroke="#1d1d1d" stroke-width="2"><line x1="68" y1="96" x2="68" y2="140"/><line x1="46" y1="118" x2="90" y2="118"/><line x1="52" y1="102" x2="84" y2="134"/><line x1="84" y1="102" x2="52" y2="134"/></g>
+        <!-- front wheel -->
+        <circle cx="250" cy="118" r="34" fill="#1d1d1d"/>
+        <circle cx="250" cy="118" r="24" fill="#d9d9d9"/>
+        <circle cx="250" cy="118" r="8" fill="#555"/>
+        <g stroke="#1d1d1d" stroke-width="2"><line x1="250" y1="96" x2="250" y2="140"/><line x1="228" y1="118" x2="272" y2="118"/><line x1="234" y1="102" x2="266" y2="134"/><line x1="266" y1="102" x2="234" y2="134"/></g>
+        <!-- swingarm and frame -->
+        <path d="M68 118 L128 112 L150 82" stroke="#12355b" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M150 82 L214 70 L238 100 L250 118" stroke="#12355b" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- engine -->
+        <rect x="120" y="86" width="52" height="34" rx="8" fill="#555"/>
+        <circle cx="146" cy="103" r="9" fill="#999"/>
+        <!-- tank and seat -->
+        <path d="M150 74 Q178 50 214 62 L218 76 Q184 72 156 86 Z" fill="#ff7a1a"/>
+        <path d="M90 78 Q120 66 156 72 L152 86 Q118 82 88 92 Z" fill="#2b2b2b"/>
+        <!-- rear fender -->
+        <path d="M44 90 Q70 70 98 80 L94 88 Q70 82 50 98 Z" fill="#ff7a1a"/>
+        <!-- front fork and fender -->
+        <path d="M214 64 L246 112" stroke="#999" stroke-width="7" stroke-linecap="round"/>
+        <path d="M226 78 Q250 62 276 86 L270 92 Q250 80 232 92 Z" fill="#ff7a1a"/>
+        <!-- handlebars -->
+        <path d="M206 58 L226 52" stroke="#2b2b2b" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="228" cy="52" r="4" fill="#2b2b2b"/>
+        <!-- number plate -->
+        <circle cx="262" cy="74" r="14" fill="#ffffff" stroke="#12355b" stroke-width="3"/>
+        <text x="262" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="17" fill="#12355b">7</text>
+        <!-- exhaust -->
+        <path d="M130 112 Q96 118 62 98 L58 90" stroke="#bbb" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </svg>
+      <h3>Dirt bikes, baseballs and footballs!</h3>
+      <p>Bring a glove, a ball or just your energy. Park games are on!</p>
+    </div>
+  </div>
+
+  <!-- WHAT TO WEAR -->
+  <div class="card reveal">
+    <div class="card-title"><span class="emoji bounce">👟</span> What to Wear and Bring</div>
+    <div class="wear-grid">
+      <div class="wear-item">
+        <span class="wear-icon">👟</span>
+        <h3>Comfortable Shoes</h3>
+        <p>We will be walking and running around the park, so wear shoes that can handle it.</p>
+      </div>
+      <div class="wear-item">
+        <span class="wear-icon">👕</span>
+        <h3>Change of Clothes</h3>
+        <p>The kids will want to head down to the lake, and it gets muddy there!</p>
+      </div>
+      <div class="wear-item">
+        <span class="wear-icon">🧥</span>
+        <h3>Dress in Layers</h3>
+        <p>It is December, so bring a warm jacket, a hat and gloves for the outdoors.</p>
+      </div>
+    </div>
+    <div class="mud-note">🟤 Muddy shoes are part of the fun. Pack a spare pair if you can!</div>
+  </div>
+
+  <!-- WEATHER -->
+  <div class="weather-card reveal" id="weather-card">
+    <div class="weather-header">Party Day Forecast | Wall, NJ | December 20th, 2026</div>
+    <div id="weather-content">
+      <div class="weather-loading">Fetching the forecast...</div>
+    </div>
+  </div>
+
+  <!-- RSVP -->
+  <div class="card reveal" id="rsvp-card">
+    <div class="card-title"><span class="emoji bounce">✉️</span> RSVP</div>
+
+    <div id="rsvp-form-wrap">
+      <div class="rsvp-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="names">Your Name(s)</label>
+            <textarea id="names" placeholder="e.g. Sarah, Tom & the kids" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="guest-count">Number of Guests</label>
+            <select id="guest-count">
+              <option value="">How many coming?</option>
+              <option value="1">1 person</option>
+              <option value="2">2 people</option>
+              <option value="3">3 people</option>
+              <option value="4">4 people</option>
+              <option value="5">5 people</option>
+              <option value="6">6 people</option>
+              <option value="7">7 people</option>
+              <option value="8">8 people</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="rsvp-email">Email Address <span style="color:var(--orange-dark);">*</span></label>
+          <input type="email" id="rsvp-email" placeholder="you@example.com" style="width:100%;" />
+          <div style="font-size:12px; color:var(--text-muted); margin-top:4px; font-weight:700;">We will send you a confirmation and reminders as the party gets closer!</div>
+        </div>
+
+        <div id="status-rsvp" class="status-msg"></div>
+
+        <div class="btn-group">
+          <button class="btn btn-yes" id="btn-yes" onclick="submitRsvp('yes')">
+            🎉 We can make it!
+          </button>
+          <button class="btn btn-no" id="btn-no" onclick="submitRsvp('no')">
+            😢 Sorry, we can't go
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="submitted-banner" id="submitted-banner">
+      <span class="big-emoji" id="submitted-emoji">🎉</span>
+      <h2 id="submitted-title">Yay! See you there!</h2>
+      <p id="submitted-msg">Thanks for letting us know. Nolan can't wait to celebrate with you!</p>
+    </div>
+  </div>
+
+  <!-- SEND REMINDER -->
+  <div class="card reveal">
+    <div class="card-title"><span class="emoji spin">📧</span> Send Yourself a Reminder</div>
+    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 16px; font-weight: 700; text-align: center;">Want the party details emailed to you? Enter your address and we'll send it over!</p>
+
+    <div class="form-group" style="margin-bottom: 12px;">
+      <label for="reminder-email">Your Email Address</label>
+      <div class="email-row">
+        <input type="email" id="reminder-email" placeholder="you@example.com" />
+        <button class="btn-email" onclick="sendReminder()">📨 Send Me Details</button>
+      </div>
+    </div>
+    <div id="status-email" class="status-msg"></div>
+
+    <div class="calendar-links">
+      <a class="btn-cal btn-gcal" id="gcal-link" href="#" target="_blank" rel="noopener">📅 Add to Google Calendar</a>
+      <a class="btn-cal btn-ical" id="ical-download" href="#" download="nolan_birthday_party.ics">🍎 Download .ics (Apple / Outlook)</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    Made with 🧡 for Nolan's 7th Birthday · December 20, 2026
+  </div>
+
+</div>
+
+<script>
+  // ============================================================
+  // CONFIGURATION: paste your deployed Apps Script URL here
+  // ============================================================
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxSZuDmoADPREZg2ARVjuxbBKYdA2Z3liirto5eAldziYCb2UgFzL6iL6BiYDR-wj0q/exec';
+  // ============================================================
+
+  const MAP_URL = 'https://maps.google.com/?q=Shark+River+Park+1101+Schoolhouse+Road+Wall+NJ+07753';
+
+  // Build Google Calendar link (11:00 AM to 3:00 PM Eastern = 16:00Z to 20:00Z)
+  const gcalBase = 'https://calendar.google.com/calendar/render?action=TEMPLATE';
+  const gcalParams = new URLSearchParams({
+    text: "Nolan's 7th Birthday Park Day! 🏍️",
+    dates: '20261220T160000Z/20261220T200000Z',
+    details: "🌲 A fun day at the park!\n\n📍 Shark River Park, 1101 Schoolhouse Road, Wall, NJ 07753\n\n🕚 11:00 AM to 3:00 PM\n\n🍕 Food will be provided\n\n👟 Wear comfortable shoes and bring a change of clothes. It gets muddy by the lake!\n\n🗺️ Map: " + MAP_URL,
+    location: 'Shark River Park, 1101 Schoolhouse Road, Wall, NJ 07753',
+    sf: 'true',
+    output: 'xml'
+  });
+  document.getElementById('gcal-link').href = gcalBase + '&' + gcalParams.toString();
+
+  // Build .ics content
+  const icsContent = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//NolanBirthday//EN',
+    'BEGIN:VEVENT',
+    'UID:nolan-7th-birthday-20261220@spengeman.com',
+    'DTSTAMP:20261209T120000Z',
+    'DTSTART:20261220T160000Z',
+    'DTEND:20261220T200000Z',
+    'SUMMARY:Nolan\'s 7th Birthday Park Day!',
+    'DESCRIPTION:A fun day at the park! Food will be provided. Wear comfortable shoes and bring a change of clothes (it gets muddy by the lake).',
+    'LOCATION:Shark River Park\\, 1101 Schoolhouse Road\\, Wall\\, NJ 07753',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+  const icsBlob = new Blob([icsContent], { type: 'text/calendar' });
+  document.getElementById('ical-download').href = URL.createObjectURL(icsBlob);
+
+  function showStatus(id, msg, type) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.className = 'status-msg ' + type;
+    el.style.display = 'block';
+    setTimeout(() => { el.style.display = 'none'; }, 6000);
+  }
+
+  function setBusy(busy) {
+    document.getElementById('btn-yes').classList.toggle('loading', busy);
+    document.getElementById('btn-no').classList.toggle('loading', busy);
+  }
+
+  function submitRsvp(answer) {
+    const names = document.getElementById('names').value.trim();
+    const count = document.getElementById('guest-count').value;
+    const email = document.getElementById('rsvp-email').value.trim();
+
+    if (!names) {
+      showStatus('status-rsvp', '👋 Please enter your name(s) first!', 'error');
+      return;
+    }
+
+    if (answer === 'yes' && !count) {
+      showStatus('status-rsvp', '👪 Please tell us how many people are coming!', 'error');
+      return;
+    }
+
+    // Email is required when coming
+    if (answer === 'yes' && (!email || !email.includes('@'))) {
+      showStatus('status-rsvp', '📧 Please enter a valid email so we can send you reminders!', 'error');
+      return;
+    }
+
+    const params = new URLSearchParams({
+      action: 'rsvp',
+      names: names,
+      count: count || '0',
+      going: answer === 'yes' ? 'Yes' : 'No',
+      email: email
+    });
+
+    // Demo mode until the Apps Script URL is pasted in above
+    if (APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_URL_HERE') {
+      showConfirmation(answer, names);
+      return;
+    }
+
+    setBusy(true);
+    fetch(APPS_SCRIPT_URL + '?' + params.toString())
+      .then(r => r.json())
+      .then(data => {
+        setBusy(false);
+        if (data.success) {
+          showConfirmation(answer, names);
+        } else {
+          showStatus('status-rsvp', '⚠️ Something went wrong. Please try again!', 'error');
+        }
+      })
+      .catch(() => {
+        setBusy(false);
+        showStatus('status-rsvp', '⚠️ Connection error. Please try again!', 'error');
+      });
+  }
+
+  function showConfirmation(answer, names) {
+    document.getElementById('rsvp-form-wrap').style.display = 'none';
+    const banner = document.getElementById('submitted-banner');
+    banner.style.display = 'block';
+    if (answer === 'yes') {
+      document.getElementById('submitted-emoji').textContent = '🎉';
+      document.getElementById('submitted-title').textContent = 'Yay! See you there!';
+      document.getElementById('submitted-msg').textContent = 'Thanks ' + (names.split(/[,&]/)[0].trim()) + '! Nolan can\'t wait to celebrate with you! Check your inbox for a confirmation email.';
+    } else {
+      document.getElementById('submitted-emoji').textContent = '💙';
+      document.getElementById('submitted-title').textContent = 'We\'ll miss you!';
+      document.getElementById('submitted-msg').textContent = 'Thanks for letting us know. We\'ll miss having you there!';
+    }
+  }
+
+  function sendReminder() {
+    const email = document.getElementById('reminder-email').value.trim();
+    if (!email || !email.includes('@')) {
+      showStatus('status-email', '📧 Please enter a valid email address!', 'error');
+      return;
+    }
+
+    if (APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_URL_HERE') {
+      showStatus('status-email', '✅ (Demo mode) In production, a reminder would be sent to ' + email, 'success');
+      return;
+    }
+
+    const params = new URLSearchParams({ action: 'email', to: email });
+    fetch(APPS_SCRIPT_URL + '?' + params.toString())
+      .then(r => r.json())
+      .then(data => {
+        if (data.success) {
+          showStatus('status-email', '✅ Reminder sent to ' + email + '!', 'success');
+          document.getElementById('reminder-email').value = '';
+        } else {
+          showStatus('status-email', '⚠️ Could not send. Please try again!', 'error');
+        }
+      })
+      .catch(() => {
+        showStatus('status-email', '⚠️ Connection error. Please try again!', 'error');
+      });
+  }
+
+  // ============================================================
+  // FALLING SPORTS ICONS AND CONFETTI
+  // ============================================================
+  const CONFETTI_COLORS = ['#ff7a1a', '#2f80ed', '#ffd23f', '#3aa655', '#12355b', '#a1693a'];
+  const FALLING_ICONS = ['⚾', '🏈', '🏍️'];
+
+  function createConfetti() {
+    const field = document.getElementById('bubble-field');
+    const count = 36;
+    for (let i = 0; i < count; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      const left = Math.random() * 100;
+      const duration = Math.random() * 6 + 7;
+      const delay = Math.random() * -13;
+      const drift = (Math.random() * 160 - 80) + 'px';
+      const rot = (Math.random() * 360) + 'deg';
+      const rot2 = (Math.random() * 720 + 360) + 'deg';
+
+      if (i % 6 === 0) {
+        // every sixth piece is a sports icon
+        piece.classList.add('icon');
+        piece.textContent = FALLING_ICONS[(i / 6) % FALLING_ICONS.length];
+        piece.style.fontSize = (Math.random() * 8 + 20) + 'px';
+      } else {
+        const width = Math.random() * 6 + 6;
+        const height = Math.random() * 10 + 10;
+        piece.style.width = width + 'px';
+        piece.style.height = height + 'px';
+        piece.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      }
+
+      piece.style.left = left + '%';
+      piece.style.animationDuration = duration + 's';
+      piece.style.animationDelay = delay + 's';
+      piece.style.setProperty('--drift', drift);
+      piece.style.setProperty('--rot', rot);
+      piece.style.setProperty('--rot2', rot2);
+      field.appendChild(piece);
+    }
+  }
+  createConfetti();
+
+  // ============================================================
+  // COUNTDOWN TIMER
+  // ============================================================
+  function startCountdown() {
+    const PARTY_DAY = '2026-12-20';
+    const dayAfterParty = new Date('2026-12-21T00:00:00-05:00').getTime();
+    let timer = null;
+
+    function easternToday() {
+      // Calendar date in New Jersey right now, as a YYYY-MM-DD string
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+    }
+
+    function update() {
+      if (Date.now() >= dayAfterParty) {
+        document.getElementById('countdown-container').style.display = 'none';
+        if (timer) clearInterval(timer);
+        return;
+      }
+
+      const today = easternToday();
+      const diffDays = Math.round((new Date(PARTY_DAY + 'T00:00:00Z') - new Date(today + 'T00:00:00Z')) / 86400000);
+
+      if (diffDays <= 0) {
+        document.getElementById('countdown-wrap').style.display = 'none';
+        const container = document.getElementById('countdown-container');
+        if (!document.getElementById('countdown-done-msg')) {
+          const msg = document.createElement('div');
+          msg.id = 'countdown-done-msg';
+          msg.className = 'countdown-done';
+          msg.textContent = 'The party is today!';
+          container.appendChild(msg);
+        }
+        if (timer) clearInterval(timer);
+        return;
+      }
+
+      document.getElementById('cd-days').textContent = diffDays;
+      document.getElementById('cd-days-word').textContent = diffDays;
+    }
+
+    update();
+    timer = setInterval(update, 1000 * 60);
+  }
+  startCountdown();
+
+  // ============================================================
+  // PARTY DAY WEATHER (Open-Meteo, no API key required)
+  // Shark River Park, Wall, NJ: lat 40.2000, lon -74.0630
+  // ============================================================
+  async function fetchPartyWeather() {
+    const url =
+      'https://api.open-meteo.com/v1/forecast' +
+      '?latitude=40.2000&longitude=-74.0630' +
+      '&daily=temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,' +
+      'precipitation_probability_max,wind_speed_10m_max,weather_code' +
+      '&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York' +
+      '&start_date=2026-12-20&end_date=2026-12-20';
+
+    function weatherIcon(code) {
+      if (code === 0) return { icon: '☀️', label: 'Clear and Sunny' };
+      if (code <= 2) return { icon: '⛅', label: 'Partly Cloudy' };
+      if (code === 3) return { icon: '☁️', label: 'Overcast' };
+      if (code <= 49) return { icon: '🌫️', label: 'Foggy' };
+      if (code <= 59) return { icon: '🌦️', label: 'Light Drizzle' };
+      if (code <= 69) return { icon: '🌧️', label: 'Rainy' };
+      if (code <= 79) return { icon: '🌨️', label: 'Snowy' };
+      if (code <= 82) return { icon: '🌦️', label: 'Rain Showers' };
+      if (code <= 99) return { icon: '⛈️', label: 'Thunderstorms' };
+      return { icon: '🌤️', label: 'Mixed' };
+    }
+
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+      const d = data.daily;
+      if (!d || !d.temperature_2m_max || d.temperature_2m_max[0] == null) throw new Error('No forecast yet');
+
+      const hi = Math.round(d.temperature_2m_max[0]);
+      const lo = Math.round(d.temperature_2m_min[0]);
+      const feelsHi = Math.round(d.apparent_temperature_max[0]);
+      const feelsLo = Math.round(d.apparent_temperature_min[0]);
+      const precip = d.precipitation_probability_max[0];
+      const wind = Math.round(d.wind_speed_10m_max[0]);
+      const { icon, label } = weatherIcon(d.weather_code[0]);
+
+      document.getElementById('weather-content').innerHTML =
+        '<div class="weather-main">' +
+          '<div class="weather-icon-large">' + icon + '</div>' +
+          '<div class="weather-temp-block">' +
+            '<div class="weather-condition">' + label + '</div>' +
+            '<div class="weather-hi-lo"><span>High ' + hi + '&deg;F</span> &nbsp;/&nbsp; Low ' + lo + '&deg;F</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="weather-stats">' +
+          '<div class="weather-stat">' +
+            '<div class="weather-stat-label">Feels Like</div>' +
+            '<div class="weather-stat-value">' + feelsHi + '&deg; / ' + feelsLo + '&deg;</div>' +
+          '</div>' +
+          '<div class="weather-stat">' +
+            '<div class="weather-stat-label">Precip Chance</div>' +
+            '<div class="weather-stat-value">' + precip + '%</div>' +
+          '</div>' +
+          '<div class="weather-stat">' +
+            '<div class="weather-stat-label">Wind</div>' +
+            '<div class="weather-stat-value">' + wind + ' mph</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="weather-note">Forecast updates daily as the party date approaches.</div>';
+    } catch (e) {
+      document.getElementById('weather-content').innerHTML =
+        '<div class="weather-loading">Forecast unavailable right now. Check back closer to the party!</div>';
+    }
+  }
+  fetchPartyWeather();
+
+  // ============================================================
+  // SCROLL REVEAL ANIMATIONS
+  // ============================================================
+  function initScrollReveal() {
+    const items = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    items.forEach(item => observer.observe(item));
+  }
+  initScrollReveal();
+</script>
+
+</body>
+</html>
