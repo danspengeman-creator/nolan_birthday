@@ -673,7 +673,7 @@
       </div>
       <div class="detail-item">
         <div class="detail-label">Time</div>
-        <div class="detail-value">11:00 AM to 3:00 PM</div>
+        <div class="detail-value">Starts at 2:00 PM</div>
       </div>
       <div class="detail-item">
         <div class="detail-label">Location</div>
@@ -689,7 +689,7 @@
       </div>
       <div class="detail-item">
         <div class="detail-label">Food</div>
-        <div class="detail-value">🍕 Food will be provided!</div>
+        <div class="detail-value">🍕 Food will be provided! Most likely pizza and some snacks.</div>
       </div>
     </div>
 
@@ -833,12 +833,12 @@
 
   const MAP_URL = 'https://maps.google.com/?q=Shark+River+Park+1101+Schoolhouse+Road+Wall+NJ+07753';
 
-  // Build Google Calendar link (11:00 AM to 3:00 PM Eastern = 16:00Z to 20:00Z)
+  // Build Google Calendar link (starts 2:00 PM Eastern = 19:00Z; end time is a placeholder of 2 hours because the real end time is not set)
   const gcalBase = 'https://calendar.google.com/calendar/render?action=TEMPLATE';
   const gcalParams = new URLSearchParams({
     text: "Nolan's 7th Birthday Park Day! 🚲",
-    dates: '20261220T160000Z/20261220T200000Z',
-    details: "🌲 A fun day at the park!\n\n📍 Shark River Park, 1101 Schoolhouse Road, Wall, NJ 07753\n\n🕚 11:00 AM to 3:00 PM\n\n🍕 Food will be provided\n\n👟 Wear comfortable shoes and bring a change of clothes. The kids may head down to the lake and it can get muddy, so a pair of boots would be smart!\n\n🗺️ Map: " + MAP_URL,
+    dates: '20261220T190000Z/20261220T210000Z',
+    details: "🌲 A fun day at the park!\n\n📍 Shark River Park, 1101 Schoolhouse Road, Wall, NJ 07753\n\n🕑 Starts at 2:00 PM (end time to be determined)\n\n🍕 Food will be provided (most likely pizza and some snacks)\n\n👟 Wear comfortable shoes and bring a change of clothes. The kids may head down to the lake and it can get muddy, so a pair of boots would be smart!\n\n🗺️ Map: " + MAP_URL,
     location: 'Shark River Park, 1101 Schoolhouse Road, Wall, NJ 07753',
     sf: 'true',
     output: 'xml'
@@ -853,10 +853,10 @@
     'BEGIN:VEVENT',
     'UID:nolan-7th-birthday-20261220@spengeman.com',
     'DTSTAMP:20261209T120000Z',
-    'DTSTART:20261220T160000Z',
-    'DTEND:20261220T200000Z',
+    'DTSTART:20261220T190000Z',
+    'DTEND:20261220T210000Z',
     'SUMMARY:Nolan\'s 7th Birthday Park Day!',
-    'DESCRIPTION:A fun day at the park! Food will be provided. Wear comfortable shoes and bring a change of clothes (the lake can get muddy, so boots are a smart idea).',
+    'DESCRIPTION:A fun day at the park! Starts at 2 PM (end time to be determined). Food will be provided (most likely pizza and some snacks). Wear comfortable shoes and bring a change of clothes (the lake can get muddy, so boots are a smart idea).',
     'LOCATION:Shark River Park\\, 1101 Schoolhouse Road\\, Wall\\, NJ 07753',
     'END:VEVENT',
     'END:VCALENDAR'

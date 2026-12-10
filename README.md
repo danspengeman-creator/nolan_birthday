@@ -1,6 +1,6 @@
 # Nolan's 7th Birthday Park Day
 
-A one-off invitation site for Nolan's birthday get-together at Shark River Park on Sunday, December 20th, 2026, from 11 AM to 3 PM.
+A one-off invitation site for Nolan's birthday get-together at Shark River Park on Sunday, December 20th, 2026, starting at 2 PM.
 
 ## How it's built
 

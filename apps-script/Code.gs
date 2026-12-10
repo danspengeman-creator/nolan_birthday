@@ -19,7 +19,7 @@ const SENDER_NAME = "Nolan's Birthday";
 const EVENT = {
   title: "Nolan's 7th Birthday Park Day",
   dateText: 'Sunday, December 20th, 2026',
-  timeText: '11:00 AM to 3:00 PM',
+  timeText: 'Starts at 2:00 PM',
   placeName: 'Shark River Park',
   addressText: '1101 Schoolhouse Road, Wall, NJ 07753',
   mapUrl: 'https://maps.google.com/?q=Shark+River+Park+1101+Schoolhouse+Road+Wall+NJ+07753',
@@ -220,7 +220,7 @@ function sendGuestEmail_(to, firstName, timing) {
     line1 = "It's Almost Park Day!";
     line2 = 'See you tomorrow!';
     intro = hi + 'The big day is TOMORROW and Nolan cannot wait. Here is everything you need:';
-    urgency = { bg: '#dff4e4', border: '#3aa655', color: '#1f6a35', text: 'Tomorrow, 11 AM to 3 PM. Wear comfortable shoes, dress warm, pack an umbrella or raincoat and bring a change of clothes. The lake can get muddy, so boots are a smart idea!' };
+    urgency = { bg: '#dff4e4', border: '#3aa655', color: '#1f6a35', text: 'Tomorrow, starting at 2 PM. Wear comfortable shoes, dress warm, pack an umbrella or raincoat and bring a change of clothes. The lake can get muddy, so boots are a smart idea!' };
   } else {
     subject = "Party Details: Nolan's 7th Birthday Park Day";
     headerBg = '#ff7a1a';
@@ -247,7 +247,7 @@ function sendGuestEmail_(to, firstName, timing) {
     detailRow_('📅 Date', EVENT.dateText) +
     detailRow_('🕚 Time', EVENT.timeText) +
     detailRow_('📍 Where', EVENT.placeName + ', ' + EVENT.addressText) +
-    detailRow_('🍕 Food', 'Food will be provided') +
+    detailRow_('🍕 Food', 'Food will be provided (most likely pizza and some snacks)') +
     detailRow_('👟 Wear', 'Comfortable shoes and a change of clothes. The kids may head down to the lake and it can get muddy, so a pair of boots would be smart to bring!') +
     detailRow_('🧥 Weather', 'It is December, so it can be cold and may bring a bit of precipitation. Dress in warm layers and pack an umbrella or raincoat to be safe.') +
     '</table>' +
