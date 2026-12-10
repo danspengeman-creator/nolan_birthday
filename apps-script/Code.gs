@@ -23,7 +23,7 @@ const EVENT = {
   placeName: 'Shark River Park',
   addressText: '1101 Schoolhouse Road, Wall, NJ 07753',
   mapUrl: 'https://maps.google.com/?q=Shark+River+Park+1101+Schoolhouse+Road+Wall+NJ+07753',
-  siteUrl: 'https://danspengeman-creator.github.io/nolan_birthday/'
+  siteUrl: 'https://spengeman.com/nolan_bday'
 };
 
 const HEADERS = ['Timestamp', 'Names', 'Going', 'Guests', 'Email'];
@@ -254,7 +254,7 @@ function sendGuestEmail_(to, firstName, timing) {
     '<p style="text-align:center;margin:22px 0 6px;">' +
     '<a href="' + EVENT.mapUrl + '" style="background:#2f80ed;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold;display:inline-block;">Get Directions</a>' +
     '</p>' +
-    '<p style="text-align:center;font-size:13px;color:#5d6b7a;margin-top:14px;"><a href="' + EVENT.siteUrl + '" style="color:#5d6b7a;">View the party page</a></p>' +
+    '<p style="text-align:center;font-size:14px;color:#5d6b7a;margin-top:18px;">Everything is on the party page, including the RSVP and reminders:<br><a href="' + EVENT.siteUrl + '" style="color:#2f80ed;font-weight:bold;">spengeman.com/nolan_bday</a></p>' +
     '</div></div>';
 
   MailApp.sendEmail({
