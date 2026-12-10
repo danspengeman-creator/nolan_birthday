@@ -7,6 +7,7 @@
 //   3. Emails Dan a notification for EVERY RSVP, with running totals
 //   4. Sends a one-week and a one-day reminder to guests who said yes
 //   5. Handles the "Send Me Details" button on the site
+//   6. Attaches a calendar (.ics) event to the confirmation and details emails
 //
 // Setup: see README.md in the repo.
 // ============================================================
@@ -229,6 +230,8 @@ function sendGuestEmail_(to, firstName, timing) {
     intro = hi + 'Here are all the details for Nolan\'s 7th birthday park day:';
   }
 
+  const attachCalendar = (timing === 'confirm' || timing === 'details');
+
   const urgencyHtml = urgency
     ? '<div style="background:' + urgency.bg + ';border:2px solid ' + urgency.border + ';color:' + urgency.color +
       ';border-radius:12px;padding:14px 16px;margin:16px 0;font-weight:bold;">' + esc_(urgency.text) + '</div>'
@@ -251,19 +254,76 @@ function sendGuestEmail_(to, firstName, timing) {
     detailRow_('👟 Wear', 'Comfortable shoes and a change of clothes. The kids may head down to the lake and it can get muddy, so a pair of boots would be smart to bring!') +
     detailRow_('🧥 Weather', 'It is December, so it can be cold and may bring a bit of precipitation. Dress in warm layers and pack an umbrella or raincoat to be safe.') +
     '</table>' +
+    (attachCalendar ? '<p style="text-align:center;font-size:14px;color:#5d6b7a;margin-top:16px;">📅 A calendar event is attached. Tap it to add the party to your calendar.</p>' : '') +
     '<p style="text-align:center;margin:22px 0 6px;">' +
     '<a href="' + EVENT.mapUrl + '" style="background:#2f80ed;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold;display:inline-block;">Get Directions</a>' +
     '</p>' +
     '<p style="text-align:center;font-size:14px;color:#5d6b7a;margin-top:18px;">Everything is on the party page, including the RSVP and reminders:<br><a href="' + EVENT.siteUrl + '" style="color:#2f80ed;font-weight:bold;">spengeman.com/nolan_bday</a></p>' +
     '</div></div>';
 
-  MailApp.sendEmail({
+  const mail = {
     to: to,
     subject: subject,
     htmlBody: html,
     name: SENDER_NAME,
     replyTo: OWNER_EMAIL
-  });
+  };
+  if (attachCalendar) {
+    mail.attachments = [Utilities.newBlob(buildIcs_(), 'text/calendar', 'nolan-birthday-park-day.ics')];
+  }
+  MailApp.sendEmail(mail);
+}
+
+// ------------------------------------------------------------
+// Calendar file (.ics) attached to confirmation and details emails.
+// Starts 2:00 PM Eastern (19:00 UTC). The real end time is not set yet,
+// so the event runs 2 hours as a placeholder and the description says so.
+// ------------------------------------------------------------
+function buildIcs_() {
+  const description =
+    'A relaxed day at the park! Starts at 2 PM (end time to be determined). ' +
+    'Food will be provided (most likely pizza and some snacks). ' +
+    'Wear comfortable shoes, bring a change of clothes and a pair of boots for the muddy lake area. ' +
+    'Dress warm and pack an umbrella or raincoat. ' +
+    'Party page: ' + EVENT.siteUrl;
+  const stamp = Utilities.formatDate(new Date(), 'UTC', "yyyyMMdd'T'HHmmss'Z'");
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//NolanBirthday//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    'UID:nolan-7th-birthday-20261220@spengeman.com',
+    'DTSTAMP:' + stamp,
+    'DTSTART:20261220T190000Z',
+    'DTEND:20261220T210000Z',
+    'SUMMARY:' + icsEscape_(EVENT.title),
+    'DESCRIPTION:' + icsEscape_(description),
+    'LOCATION:' + icsEscape_(EVENT.placeName + ', ' + EVENT.addressText),
+    'URL:' + EVENT.siteUrl,
+    'STATUS:CONFIRMED',
+    'TRANSP:OPAQUE',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ];
+  return lines.map(foldIcsLine_).join('\r\n') + '\r\n';
+}
+
+function icsEscape_(s) {
+  return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+}
+
+// Lines in .ics files should be 75 characters or fewer; continuation lines start with a space
+function foldIcsLine_(line) {
+  const parts = [];
+  let rest = line;
+  while (rest.length > 74) {
+    parts.push(rest.slice(0, 74));
+    rest = ' ' + rest.slice(74);
+  }
+  parts.push(rest);
+  return parts.join('\r\n');
 }
 
 function detailRow_(label, value) {
