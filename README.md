@@ -24,7 +24,9 @@ Until step 6 is done, the RSVP form runs in demo mode (it shows the thank you me
 
 - A color coded row is added to the sheet (green yes, red no)
 - Dan gets an email with the RSVP and running totals
-- Guests who say yes get a confirmation email
+- Guests who say yes get a confirmation email (with a calendar event attached)
+- A Maybe emails the party details but is NOT recorded (it counts as a No until they RSVP Yes)
+- RSVPing again with the same email updates the existing row instead of adding a new one
 - Guests who say yes get reminder emails one week and one day before
 
 ## Making changes

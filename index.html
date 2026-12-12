@@ -348,12 +348,12 @@
   /* BUTTONS */
   .btn-group {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 12px;
     margin-top: 4px;
   }
 
-  @media (max-width: 520px) { .btn-group { grid-template-columns: 1fr; } }
+  @media (max-width: 620px) { .btn-group { grid-template-columns: 1fr; } }
 
   .btn {
     padding: 16px 20px;
@@ -387,6 +387,39 @@
     box-shadow: 0 2px 8px rgba(0,0,0,0.06);
   }
   .btn-no:hover { background: #f5f5f5; transform: translateY(-2px); }
+
+  .btn-maybe {
+    background: var(--yellow);
+    color: var(--navy);
+    box-shadow: 0 4px 16px rgba(255,210,63,0.45);
+  }
+  .btn-maybe:hover { background: #f5c518; transform: translateY(-2px); }
+
+  .maybe-note {
+    margin-top: 16px;
+    background: #fff9e0;
+    border: 2px dashed #e6b800;
+    color: #6b5400;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.55;
+    text-align: center;
+  }
+  .maybe-note strong:first-child { display: block; font-size: 15px; margin-bottom: 4px; color: var(--navy); }
+
+  .btn-link {
+    margin-top: 16px;
+    background: none;
+    border: none;
+    color: var(--blue);
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: underline;
+    cursor: pointer;
+  }
 
   .btn.loading { opacity: 0.7; pointer-events: none; }
 
@@ -712,7 +745,7 @@
             <textarea id="names" placeholder="e.g. Sarah, Tom & the kids" rows="2"></textarea>
           </div>
           <div class="form-group">
-            <label for="guest-count">Number of Guests</label>
+            <label for="guest-count">Number of Guests (for Yes)</label>
             <select id="guest-count">
               <option value="">How many coming?</option>
               <option value="1">1 person</option>
@@ -730,18 +763,31 @@
         <div class="form-group">
           <label for="rsvp-email">Email Address <span style="color:var(--orange-dark);">*</span></label>
           <input type="email" id="rsvp-email" placeholder="you@example.com" style="width:100%;" />
-          <div style="font-size:12px; color:var(--text-muted); margin-top:4px; font-weight:700;">We will send you a confirmation and reminders as the party gets closer!</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:4px; font-weight:700;">Needed for Yes and Maybe. A Yes gets a confirmation and reminders. A Maybe gets the party details only.</div>
         </div>
 
         <div id="status-rsvp" class="status-msg"></div>
 
         <div class="btn-group">
           <button class="btn btn-yes" id="btn-yes" onclick="submitRsvp('yes')">
-            🎉 We can make it!
+            🎉 Yes, we can make it!
+          </button>
+          <button class="btn btn-maybe" id="btn-maybe" onclick="submitRsvp('maybe')">
+            🤔 Maybe, not sure yet
           </button>
           <button class="btn btn-no" id="btn-no" onclick="submitRsvp('no')">
-            😢 Sorry, we can't go
+            😢 No, we can't go
           </button>
+        </div>
+
+        <div class="maybe-note">
+          <strong>What does Maybe mean?</strong>
+          We will email you the party details so you have everything, but your attendance is <strong>not recorded</strong> and a Maybe counts as a <strong>No</strong> for now. If you decide you can make it, just come back to this page and RSVP <strong>Yes</strong>. That updates your RSVP and you will be counted as attending. In the meantime you can delete the email or add the event to your calendar.
+        </div>
+
+        <div class="calendar-links">
+          <a class="btn-cal btn-gcal" id="gcal-link" href="#" target="_blank" rel="noopener">📅 Add to Google Calendar</a>
+          <a class="btn-cal btn-ical" id="ical-download" href="#" download="nolan_birthday_party.ics">🍎 Download .ics (Apple / Outlook)</a>
         </div>
       </div>
     </div>
@@ -750,26 +796,7 @@
       <span class="big-emoji" id="submitted-emoji">🎉</span>
       <h2 id="submitted-title">Yay! See you there!</h2>
       <p id="submitted-msg">Thanks for letting us know. Nolan can't wait to celebrate with you!</p>
-    </div>
-  </div>
-
-  <!-- SEND REMINDER -->
-  <div class="card reveal">
-    <div class="card-title"><span class="emoji spin">🤔</span> Not Sure Yet?</div>
-    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 16px; font-weight: 700; text-align: center; line-height: 1.5;">Not sure if you can make it? Enter your email and we will send you the party details without an RSVP. If you have already RSVP'd, there is no need to do this, because you will get a confirmation email with everything.</p>
-
-    <div class="form-group" style="margin-bottom: 12px;">
-      <label for="reminder-email">Your Email Address</label>
-      <div class="email-row">
-        <input type="email" id="reminder-email" placeholder="you@example.com" />
-        <button class="btn-email" onclick="sendReminder()">📨 Send Me Details</button>
-      </div>
-    </div>
-    <div id="status-email" class="status-msg"></div>
-
-    <div class="calendar-links">
-      <a class="btn-cal btn-gcal" id="gcal-link" href="#" target="_blank" rel="noopener">📅 Add to Google Calendar</a>
-      <a class="btn-cal btn-ical" id="ical-download" href="#" download="nolan_birthday_party.ics">🍎 Download .ics (Apple / Outlook)</a>
+      <button class="btn-link" onclick="resetRsvp()">Change my answer</button>
     </div>
   </div>
 
@@ -879,8 +906,17 @@
   }
 
   function setBusy(busy) {
-    document.getElementById('btn-yes').classList.toggle('loading', busy);
-    document.getElementById('btn-no').classList.toggle('loading', busy);
+    ['btn-yes', 'btn-maybe', 'btn-no'].forEach(id => {
+      document.getElementById(id).classList.toggle('loading', busy);
+    });
+  }
+
+  function callScript(params) {
+    return fetch(APPS_SCRIPT_URL + '?' + new URLSearchParams(params).toString()).then(r => r.json());
+  }
+
+  function isValidEmail(value) {
+    return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(value);
   }
 
   function submitRsvp(answer) {
@@ -888,7 +924,7 @@
     const count = document.getElementById('guest-count').value;
     const email = document.getElementById('rsvp-email').value.trim();
 
-    if (!names) {
+    if (answer !== 'maybe' && !names) {
       showStatus('status-rsvp', '👋 Please enter your name(s) first!', 'error');
       return;
     }
@@ -898,19 +934,16 @@
       return;
     }
 
-    // Email is required when coming
-    if (answer === 'yes' && (!email || !email.includes('@'))) {
-      showStatus('status-rsvp', '📧 Please enter a valid email so we can send you reminders!', 'error');
+    // Email is required for Yes and Maybe, and must be valid if given for No
+    if ((answer === 'yes' || answer === 'maybe') && !isValidEmail(email)) {
+      const why = answer === 'yes' ? 'so we can send you a confirmation and reminders' : 'so we can send you the party details';
+      showStatus('status-rsvp', '📧 Please enter a valid email ' + why + '!', 'error');
       return;
     }
-
-    const params = new URLSearchParams({
-      action: 'rsvp',
-      names: names,
-      count: count || '0',
-      going: answer === 'yes' ? 'Yes' : 'No',
-      email: email
-    });
+    if (answer === 'no' && email && !isValidEmail(email)) {
+      showStatus('status-rsvp', '📧 That email address does not look right. Please check it or clear it.', 'error');
+      return;
+    }
 
     // Demo mode until the Apps Script URL is pasted in above
     if (APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_URL_HERE') {
@@ -919,8 +952,27 @@
     }
 
     setBusy(true);
-    fetch(APPS_SCRIPT_URL + '?' + params.toString())
-      .then(r => r.json())
+    let request;
+    if (answer === 'maybe') {
+      // A Maybe is NOT recorded. It only emails the party details.
+      request = callScript({ action: 'maybe', to: email, names: names }).then(data => {
+        if (!data.success && data.error === 'Unknown action') {
+          // Older backend without the maybe action: use the plain details email
+          return callScript({ action: 'email', to: email });
+        }
+        return data;
+      });
+    } else {
+      request = callScript({
+        action: 'rsvp',
+        names: names,
+        count: count || '0',
+        going: answer === 'yes' ? 'Yes' : 'No',
+        email: email
+      });
+    }
+
+    request
       .then(data => {
         setBusy(false);
         if (data.success) {
@@ -939,43 +991,25 @@
     document.getElementById('rsvp-form-wrap').style.display = 'none';
     const banner = document.getElementById('submitted-banner');
     banner.style.display = 'block';
+    const first = (names.split(/[,&]/)[0].trim()) || 'there';
     if (answer === 'yes') {
       document.getElementById('submitted-emoji').textContent = '🎉';
       document.getElementById('submitted-title').textContent = 'Yay! See you there!';
-      document.getElementById('submitted-msg').textContent = 'Thanks ' + (names.split(/[,&]/)[0].trim()) + '! Nolan can\'t wait to celebrate with you! Check your inbox for a confirmation email.';
+      document.getElementById('submitted-msg').textContent = 'Thanks ' + first + '! Nolan can\'t wait to celebrate with you! Check your inbox for a confirmation email.';
+    } else if (answer === 'maybe') {
+      document.getElementById('submitted-emoji').textContent = '🤔';
+      document.getElementById('submitted-title').textContent = 'Details are on the way!';
+      document.getElementById('submitted-msg').textContent = 'We just emailed you the party details. Your attendance has not been recorded and a Maybe counts as a No for now. If you decide you can make it, come back to this page and RSVP Yes and you will be counted as attending.';
     } else {
       document.getElementById('submitted-emoji').textContent = '💙';
       document.getElementById('submitted-title').textContent = 'We\'ll miss you!';
-      document.getElementById('submitted-msg').textContent = 'Thanks for letting us know. We\'ll miss having you there!';
+      document.getElementById('submitted-msg').textContent = 'Thanks for letting us know. We\'ll miss having you there! If your plans change, come back and RSVP Yes anytime.';
     }
   }
 
-  function sendReminder() {
-    const email = document.getElementById('reminder-email').value.trim();
-    if (!email || !email.includes('@')) {
-      showStatus('status-email', '📧 Please enter a valid email address!', 'error');
-      return;
-    }
-
-    if (APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_URL_HERE') {
-      showStatus('status-email', '✅ (Demo mode) In production, a reminder would be sent to ' + email, 'success');
-      return;
-    }
-
-    const params = new URLSearchParams({ action: 'email', to: email });
-    fetch(APPS_SCRIPT_URL + '?' + params.toString())
-      .then(r => r.json())
-      .then(data => {
-        if (data.success) {
-          showStatus('status-email', '✅ Reminder sent to ' + email + '!', 'success');
-          document.getElementById('reminder-email').value = '';
-        } else {
-          showStatus('status-email', '⚠️ Could not send. Please try again!', 'error');
-        }
-      })
-      .catch(() => {
-        showStatus('status-email', '⚠️ Connection error. Please try again!', 'error');
-      });
+  function resetRsvp() {
+    document.getElementById('submitted-banner').style.display = 'none';
+    document.getElementById('rsvp-form-wrap').style.display = 'block';
   }
 
   // ============================================================

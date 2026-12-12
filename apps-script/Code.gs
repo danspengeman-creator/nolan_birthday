@@ -6,8 +6,9 @@
 //   2. Emails the guest a confirmation when they RSVP yes
 //   3. Emails Dan a notification for EVERY RSVP, with running totals
 //   4. Sends a one-week and a one-day reminder to guests who said yes
-//   5. Handles the "Send Me Details" button on the site
-//   6. Attaches a calendar (.ics) event to the confirmation and details emails
+//   5. Handles Maybe: emails the party details but does NOT record an RSVP
+//   6. Attaches a calendar (.ics) event to the confirmation and Maybe emails
+//   7. A repeat RSVP from the same email updates the existing row (no double counting)
 //
 // Setup: see README.md in the repo.
 // ============================================================
@@ -36,6 +37,7 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   try {
     if (p.action === 'rsvp') return json_(handleRsvp_(p));
+    if (p.action === 'maybe') return json_(handleMaybe_(p));
     if (p.action === 'email') return json_(handleDetailsEmail_(p));
     return json_({ success: false, error: 'Unknown action' });
   } catch (err) {
@@ -63,18 +65,46 @@ function handleRsvp_(p) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   let totals;
+  let previous = null;
   try {
     const sheet = getSheet_();
     const col = columnMap_(sheet);
+
+    // Look for an earlier RSVP from the same person so a change replaces it
+    let targetRow = 0;
+    const existingLast = sheet.getLastRow();
+    if (existingLast >= 2) {
+      const values = sheet.getRange(2, 1, existingLast - 1, sheet.getLastColumn()).getValues();
+      const emailKey = email.toLowerCase();
+      const nameKey = names.toLowerCase();
+      for (let i = values.length - 1; i >= 0; i--) {
+        const rowEmail = String(values[i][col.Email] || '').trim().toLowerCase();
+        const rowName = String(values[i][col.Names] || '').trim().toLowerCase();
+        const sameEmail = emailKey && rowEmail === emailKey;
+        const sameNameNoEmail = !rowEmail && rowName === nameKey;
+        if (sameEmail || sameNameNoEmail) {
+          targetRow = i + 2;
+          previous = { going: values[i][col.Going], guests: Number(values[i][col.Guests]) || 0 };
+          break;
+        }
+      }
+    }
+
     const row = new Array(sheet.getLastColumn()).fill('');
     row[col.Timestamp] = new Date();
     row[col.Names] = names;
     row[col.Going] = going;
     row[col.Guests] = guests;
     row[col.Email] = email;
-    sheet.appendRow(row);
 
-    const last = sheet.getLastRow();
+    let last;
+    if (targetRow) {
+      last = targetRow;
+      sheet.getRange(last, 1, 1, row.length).setValues([row]);
+    } else {
+      sheet.appendRow(row);
+      last = sheet.getLastRow();
+    }
     sheet.getRange(last, 1, 1, sheet.getLastColumn())
       .setBackground(going === 'Yes' ? '#d4f5e2' : '#fde8e8');
     sheet.getRange(last, col.Timestamp + 1)
@@ -87,7 +117,7 @@ function handleRsvp_(p) {
 
   // Emails are best effort: a mail problem must never lose an RSVP
   try {
-    notifyOwner_(names, going, guests, email, totals);
+    notifyOwner_(names, going, guests, email, totals, previous);
   } catch (err) {
     console.error('Owner notification failed: ' + err);
   }
@@ -99,6 +129,14 @@ function handleRsvp_(p) {
     }
   }
 
+  return { success: true };
+}
+
+// Maybe: email the party details, record nothing. A Maybe counts as a No.
+function handleMaybe_(p) {
+  const to = clean_(p.to || p.email, 200);
+  if (!isEmail_(to)) return { success: false, error: 'Valid email required' };
+  sendGuestEmail_(to, firstName_(clean_(p.names, 200)), 'maybe');
   return { success: true };
 }
 
@@ -162,15 +200,17 @@ function getTotals_(sheet) {
 // ------------------------------------------------------------
 // Email: notification to Dan
 // ------------------------------------------------------------
-function notifyOwner_(names, going, guests, email, totals) {
+function notifyOwner_(names, going, guests, email, totals, previous) {
   const coming = going === 'Yes';
-  const subject = (coming ? '🎉 RSVP Yes: ' : '😢 RSVP No: ') + names + (coming ? ' (' + guests + ')' : '');
+  const updated = !!previous;
+  const subject = (updated ? '🔄 RSVP updated to ' : (coming ? '🎉 RSVP ' : '😢 RSVP ')) + (coming ? 'Yes: ' : 'No: ') + names + (coming ? ' (' + guests + ')' : '');
   const body =
     '<div style="font-family:Arial,sans-serif;max-width:520px;color:#1c2a3a;">' +
-    '<h2 style="color:#12355b;margin:0 0 12px;">New RSVP for Nolan\'s party</h2>' +
+    '<h2 style="color:#12355b;margin:0 0 12px;">' + (updated ? 'Updated RSVP' : 'New RSVP') + ' for Nolan\'s party</h2>' +
     '<table style="border-collapse:collapse;font-size:15px;">' +
     row_('Name(s)', names) +
     row_('Going', coming ? 'Yes' : 'No') +
+    (updated ? row_('Previously', previous.going + (previous.going === 'Yes' ? ' (' + previous.guests + ')' : '')) : '') +
     (coming ? row_('Guests', String(guests)) : '') +
     (email ? row_('Email', email) : '') +
     '</table>' +
@@ -222,6 +262,13 @@ function sendGuestEmail_(to, firstName, timing) {
     line2 = 'See you tomorrow!';
     intro = hi + 'The big day is TOMORROW and Nolan cannot wait. Here is everything you need:';
     urgency = { bg: '#dff4e4', border: '#3aa655', color: '#1f6a35', text: 'Tomorrow, starting at 2 PM. Wear comfortable shoes, dress warm, pack an umbrella or raincoat and bring a change of clothes. The lake can get muddy, so boots are a smart idea!' };
+  } else if (timing === 'maybe') {
+    subject = "Nolan's Park Day details (no RSVP recorded yet)";
+    headerBg = '#2f80ed';
+    line1 = 'Here Are the Details!';
+    line2 = "Nolan's 7th Birthday Park Day";
+    intro = hi + 'Thanks for your interest in Nolan\'s 7th birthday park day. Here is everything so you have it:';
+    urgency = { bg: '#fff9e0', border: '#e6b800', color: '#6b5400', text: 'You chose Maybe, so your attendance has NOT been recorded and a Maybe counts as a No for now. If you can make it, go back to the party page and RSVP Yes and you will be counted as attending. Feel free to add the event to your calendar or delete this email.' };
   } else {
     subject = "Party Details: Nolan's 7th Birthday Park Day";
     headerBg = '#ff7a1a';
@@ -230,7 +277,7 @@ function sendGuestEmail_(to, firstName, timing) {
     intro = hi + 'Here are all the details for Nolan\'s 7th birthday park day:';
   }
 
-  const attachCalendar = (timing === 'confirm' || timing === 'details');
+  const attachCalendar = (timing === 'confirm' || timing === 'details' || timing === 'maybe');
 
   const urgencyHtml = urgency
     ? '<div style="background:' + urgency.bg + ';border:2px solid ' + urgency.border + ';color:' + urgency.color +
