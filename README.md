@@ -33,14 +33,10 @@ Until step 6 is done, the RSVP form runs in demo mode (it shows the thank you me
 
 Edit `index.html` and push to `main` for content changes. For backend changes, update the Apps Script project and deploy a new **version of the existing deployment** (Deploy, Manage deployments, pencil icon, New version). That keeps the `/exec` URL the same so `index.html` needs no change.
 
-## Admin page
+## Host view (RSVP admin)
 
-`admin.html` (at `https://danspengeman-creator.github.io/nolan_birthday/admin.html`) shows totals and a per-family list. It is not linked from the party page and is marked noindex.
+The party page has a small "Host login" link at the very bottom. It opens a passcode field, and after sign-in shows people coming, families yes and no, and a per-family list pulled live from the RSVP sheet. `admin.html` just redirects to `/#host`.
 
-The page holds no secret. It asks for a passcode and sends it to the Apps Script, which compares it to a Script Property and only then returns the RSVPs. To set up:
+The page holds no data. It sends the passcode to the Apps Script (`action=admin`), which checks it and only then returns the RSVPs. The passcode defaults to `party` in `Code.gs`, or set a Script Property named `ADMIN_PASSCODE` to override it. Five wrong tries lock the view for 10 minutes.
 
-1. In Apps Script, update the code with the latest `apps-script/Code.gs`.
-2. Project Settings, Script Properties, add `ADMIN_PASSCODE` with a passcode of your choice.
-3. Deploy a new version of the existing deployment (Deploy, Manage deployments, pencil icon, New version).
-
-Five wrong tries in a row lock the admin view for 10 minutes.
+To update the backend, paste the latest `apps-script/Code.gs` into Apps Script (keep your real spreadsheet ID) and deploy a new version of the existing deployment.

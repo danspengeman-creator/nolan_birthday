@@ -672,6 +672,36 @@
     .weather-stats { gap: 8px; }
     .weather-stat-value { font-size: 13px; }
   }
+
+  /* HOST VIEW (RSVP admin) */
+  .host-link { background: none; border: none; color: var(--text-muted); font-family: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; margin-top: 10px; opacity: .8; }
+  #host-panel { display: none; max-width: 720px; margin: 20px auto 0; background: #fff; border-radius: 20px; padding: 22px; box-shadow: 0 6px 24px rgba(18,53,91,.12); }
+  #host-panel.open { display: block; }
+  #host-panel h2 { color: var(--navy); font-size: 22px; font-weight: 900; margin-bottom: 12px; }
+  .host-login { display: flex; gap: 8px; flex-wrap: wrap; }
+  .host-login input { flex: 1; min-width: 160px; font-family: inherit; font-size: 17px; padding: 10px 14px; border: 2px solid #d9dee4; border-radius: 12px; }
+  .host-btn { font-family: inherit; font-weight: 800; font-size: 14px; border: 2px solid var(--navy); border-radius: 999px; padding: 9px 16px; cursor: pointer; background: var(--navy); color: #fff; }
+  .host-btn.ghost { background: #fff; color: var(--navy); }
+  .host-btn:disabled { opacity: .6; }
+  .host-err { color: #d64545; font-weight: 700; font-size: 14px; margin-top: 10px; min-height: 18px; }
+  .host-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 8px; }
+  .host-stat { border-radius: 14px; padding: 14px 8px; text-align: center; background: var(--blue-light); }
+  .host-stat .n { font-size: 34px; font-weight: 900; line-height: 1; color: var(--navy); }
+  .host-stat .l { font-size: 12px; font-weight: 800; color: var(--text-muted); margin-top: 6px; text-transform: uppercase; letter-spacing: .05em; }
+  .host-stat.yes { background: var(--grass-light); } .host-stat.yes .n { color: #1f6a35; }
+  .host-stat.no { background: #fde8e8; } .host-stat.no .n { color: #d64545; }
+  .host-note { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+  .host-tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .host-tabs .host-btn { background: #fff; color: var(--navy); border-color: #d9dee4; }
+  .host-tabs .host-btn.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .host-row { border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; display: flex; gap: 10px; align-items: center; border-left: 6px solid var(--grass); background: #f7fbf8; }
+  .host-row.no { border-left-color: #d64545; background: #fdf6f6; }
+  .host-row .who { flex: 1; min-width: 0; }
+  .host-row .nm { font-weight: 800; overflow-wrap: anywhere; }
+  .host-row .meta { font-size: 12px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .host-row .badge { font-weight: 900; font-size: 14px; white-space: nowrap; color: #1f6a35; }
+  .host-row.no .badge { color: #d64545; }
+  .host-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 </style>
 </head>
 <body>
@@ -852,6 +882,36 @@
 
   <div class="footer">
     Made with 🧡 for Nolan's 7th Birthday · December 20, 2026
+    <br><button type="button" class="host-link" id="host-link">Host login</button>
+  </div>
+
+  <div id="host-panel">
+    <div id="host-login-view">
+      <h2>Host login</h2>
+      <form class="host-login" id="host-form">
+        <input id="host-pass" type="password" placeholder="Passcode" autocomplete="off" autocapitalize="off" autocorrect="off">
+        <button class="host-btn" type="submit" id="host-go">View RSVPs</button>
+      </form>
+    </div>
+    <div id="host-dash-view" style="display:none">
+      <div class="host-top">
+        <h2>RSVPs</h2>
+        <div><button class="host-btn ghost" type="button" id="host-refresh">Refresh</button> <button class="host-btn ghost" type="button" id="host-out">Sign out</button></div>
+      </div>
+      <div class="host-stats">
+        <div class="host-stat yes"><div class="n" id="h-people">0</div><div class="l">People coming</div></div>
+        <div class="host-stat"><div class="n" id="h-fam">0</div><div class="l">Families yes</div></div>
+        <div class="host-stat no"><div class="n" id="h-no">0</div><div class="l">Families no</div></div>
+      </div>
+      <div class="host-note">Headcount is the guest number each family picked on the form (no kid and adult split). A Maybe is not recorded.</div>
+      <div class="host-tabs">
+        <button type="button" class="host-btn on" data-f="all">All</button>
+        <button type="button" class="host-btn" data-f="Yes">Attending</button>
+        <button type="button" class="host-btn" data-f="No">Not attending</button>
+      </div>
+      <div id="host-list"></div>
+    </div>
+    <div class="host-err" id="host-err"></div>
   </div>
 
 </div>
@@ -1189,6 +1249,80 @@
     items.forEach(item => observer.observe(item));
   }
   initScrollReveal();
+  // ============================================================
+  // HOST VIEW: RSVP totals pulled from the Google Sheet via Apps Script
+  // ============================================================
+  (function () {
+    const KEY = 'nolanHostPass';
+    const $ = id => document.getElementById(id);
+    let data = [], filter = 'all';
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function render() {
+      const yes = data.filter(r => r.going === 'Yes'), no = data.filter(r => r.going === 'No');
+      $('h-people').textContent = yes.reduce((a, r) => a + r.guests, 0);
+      $('h-fam').textContent = yes.length;
+      $('h-no').textContent = no.length;
+      const rows = data.filter(r => filter === 'all' || r.going === filter).slice()
+        .sort((a, b) => a.going === b.going ? a.names.localeCompare(b.names) : (a.going === 'Yes' ? -1 : 1));
+      $('host-list').innerHTML = rows.length ? rows.map(r => {
+        const when = r.timestamp ? new Date(r.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+        const meta = [r.email, when && 'RSVP ' + when].filter(Boolean).join(' · ');
+        const badge = r.going === 'Yes' ? r.guests + (r.guests === 1 ? ' person' : ' people') : 'Not coming';
+        return '<div class="host-row ' + (r.going === 'No' ? 'no' : '') + '"><div class="who"><div class="nm">' + esc(r.names) +
+          '</div><div class="meta">' + esc(meta) + '</div></div><div class="badge">' + esc(badge) + '</div></div>';
+      }).join('') : '<div class="host-note">No RSVPs here yet.</div>';
+    }
+
+    function signOut() {
+      sessionStorage.removeItem(KEY);
+      data = [];
+      $('host-dash-view').style.display = 'none';
+      $('host-login-view').style.display = '';
+      $('host-pass').value = '';
+    }
+
+    async function load(pass, btn) {
+      btn.disabled = true;
+      $('host-err').textContent = '';
+      try {
+        const qs = new URLSearchParams({ action: 'admin', passcode: pass }).toString();
+        const out = await (await fetch(APPS_SCRIPT_URL + '?' + qs)).json();
+        if (!out.success) throw new Error(out.error || 'Could not load');
+        data = out.rsvps;
+        sessionStorage.setItem(KEY, pass);
+        $('host-login-view').style.display = 'none';
+        $('host-dash-view').style.display = '';
+        render();
+      } catch (e) {
+        signOut();
+        $('host-err').textContent = e.message === 'Failed to fetch' ? 'Could not reach the server. Try again.' : e.message;
+      } finally { btn.disabled = false; }
+    }
+
+    $('host-link').addEventListener('click', () => {
+      const p = $('host-panel');
+      p.classList.toggle('open');
+      if (p.classList.contains('open')) {
+        p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (sessionStorage.getItem(KEY) && $('host-dash-view').style.display === 'none') load(sessionStorage.getItem(KEY), $('host-go'));
+        else $('host-pass').focus();
+      }
+    });
+    $('host-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const p = $('host-pass').value.trim().toLowerCase();
+      if (p) load(p, $('host-go'));
+    });
+    $('host-refresh').addEventListener('click', () => load(sessionStorage.getItem(KEY) || '', $('host-refresh')));
+    $('host-out').addEventListener('click', signOut);
+    document.querySelectorAll('.host-tabs .host-btn').forEach(t => t.addEventListener('click', () => {
+      filter = t.dataset.f;
+      document.querySelectorAll('.host-tabs .host-btn').forEach(x => x.classList.toggle('on', x === t));
+      render();
+    }));
+    if (location.hash === '#host') $('host-link').click();
+  })();
 </script>
 
 </body>

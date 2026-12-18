@@ -150,13 +150,12 @@ function handleDetailsEmail_(p) {
 
 // ------------------------------------------------------------
 // Admin view (used by admin.html)
-// The passcode is NOT in this file or the repo. Set it in the Apps Script
-// editor under Project Settings, Script Properties, as ADMIN_PASSCODE.
+// The passcode defaults to 'party' (low stakes, Dan's choice). To change it, set
+// ADMIN_PASSCODE under Project Settings, Script Properties in the Apps Script editor.
 // Five wrong tries in a row lock the admin view for 10 minutes.
 // ------------------------------------------------------------
 function handleAdmin_(p) {
-  const expected = PropertiesService.getScriptProperties().getProperty('ADMIN_PASSCODE');
-  if (!expected) return { success: false, error: 'Admin passcode is not set up yet' };
+  const expected = PropertiesService.getScriptProperties().getProperty('ADMIN_PASSCODE') || 'party';
 
   const cache = CacheService.getScriptCache();
   const fails = Number(cache.get('admin_fails') || 0);
