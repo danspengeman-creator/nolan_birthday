@@ -32,3 +32,15 @@ Until step 6 is done, the RSVP form runs in demo mode (it shows the thank you me
 ## Making changes
 
 Edit `index.html` and push to `main` for content changes. For backend changes, update the Apps Script project and deploy a new **version of the existing deployment** (Deploy, Manage deployments, pencil icon, New version). That keeps the `/exec` URL the same so `index.html` needs no change.
+
+## Admin page
+
+`admin.html` (at `https://danspengeman-creator.github.io/nolan_birthday/admin.html`) shows totals and a per-family list. It is not linked from the party page and is marked noindex.
+
+The page holds no secret. It asks for a passcode and sends it to the Apps Script, which compares it to a Script Property and only then returns the RSVPs. To set up:
+
+1. In Apps Script, update the code with the latest `apps-script/Code.gs`.
+2. Project Settings, Script Properties, add `ADMIN_PASSCODE` with a passcode of your choice.
+3. Deploy a new version of the existing deployment (Deploy, Manage deployments, pencil icon, New version).
+
+Five wrong tries in a row lock the admin view for 10 minutes.

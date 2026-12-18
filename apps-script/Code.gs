@@ -39,6 +39,7 @@ function doGet(e) {
     if (p.action === 'rsvp') return json_(handleRsvp_(p));
     if (p.action === 'maybe') return json_(handleMaybe_(p));
     if (p.action === 'email') return json_(handleDetailsEmail_(p));
+    if (p.action === 'admin') return json_(handleAdmin_(p));
     return json_({ success: false, error: 'Unknown action' });
   } catch (err) {
     console.error(err);
@@ -145,6 +146,52 @@ function handleDetailsEmail_(p) {
   if (!isEmail_(to)) return { success: false, error: 'Valid email required' };
   sendGuestEmail_(to, '', 'details');
   return { success: true };
+}
+
+// ------------------------------------------------------------
+// Admin view (used by admin.html)
+// The passcode is NOT in this file or the repo. Set it in the Apps Script
+// editor under Project Settings, Script Properties, as ADMIN_PASSCODE.
+// Five wrong tries in a row lock the admin view for 10 minutes.
+// ------------------------------------------------------------
+function handleAdmin_(p) {
+  const expected = PropertiesService.getScriptProperties().getProperty('ADMIN_PASSCODE');
+  if (!expected) return { success: false, error: 'Admin passcode is not set up yet' };
+
+  const cache = CacheService.getScriptCache();
+  const fails = Number(cache.get('admin_fails') || 0);
+  if (fails >= 5) return { success: false, error: 'Too many wrong tries. Wait 10 minutes and try again.' };
+
+  const given = String(p.passcode || '');
+  let diff = given.length === expected.length ? 0 : 1;
+  for (let i = 0; i < expected.length; i++) {
+    diff |= (given.charCodeAt(i) || 0) ^ expected.charCodeAt(i);
+  }
+  if (diff !== 0) {
+    cache.put('admin_fails', String(fails + 1), 600);
+    return { success: false, error: 'Wrong passcode' };
+  }
+  cache.remove('admin_fails');
+
+  const sheet = getSheet_();
+  const col = columnMap_(sheet);
+  const lastRow = sheet.getLastRow();
+  const rsvps = [];
+  if (lastRow >= 2) {
+    sheet.getRange(2, 1, lastRow - 1, sheet.getLastColumn()).getValues().forEach(r => {
+      const going = r[col.Going];
+      if (going !== 'Yes' && going !== 'No') return;
+      const ts = r[col.Timestamp];
+      rsvps.push({
+        timestamp: ts instanceof Date ? ts.toISOString() : String(ts || ''),
+        names: String(r[col.Names] || ''),
+        going: going,
+        guests: Number(r[col.Guests]) || 0,
+        email: String(r[col.Email] || '')
+      });
+    });
+  }
+  return { success: true, rsvps: rsvps, totals: getTotals_(sheet) };
 }
 
 // ------------------------------------------------------------

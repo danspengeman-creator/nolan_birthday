@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Nolan's Party Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #ff7a1a; --navy: #12355b; --blue: #2f80ed; --blue-light: #dcebff;
+    --grass: #3aa655; --grass-light: #dff4e4; --red: #d64545; --red-light: #fde8e8;
+    --bg: #fff8ef; --text: #1c2a3a; --muted: #5d6b7a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 60px; }
+  h1 { color: var(--navy); font-size: 26px; font-weight: 900; }
+  .sub { color: var(--muted); margin-top: 4px; font-size: 15px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .btns { display: flex; gap: 8px; }
+  button { font-family: inherit; font-weight: 800; font-size: 15px; border: none; border-radius: 999px; padding: 10px 18px; cursor: pointer; background: var(--navy); color: #fff; }
+  button.ghost { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
+  button:disabled { opacity: .6; cursor: wait; }
+  .login { max-width: 380px; margin: 12vh auto 0; background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 6px 24px rgba(18,53,91,.12); text-align: center; }
+  .login h1 { margin-bottom: 6px; }
+  .login input { width: 100%; font-family: inherit; font-size: 18px; padding: 12px 14px; border: 2px solid #d9dee4; border-radius: 12px; margin: 18px 0 12px; }
+  .login input:focus { outline: none; border-color: var(--blue); }
+  .login button { width: 100%; }
+  .err { color: var(--red); font-weight: 700; margin-top: 12px; min-height: 20px; font-size: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+  .stat { background: #fff; border-radius: 16px; padding: 16px 12px; text-align: center; box-shadow: 0 2px 10px rgba(18,53,91,.08); }
+  .stat .n { font-size: 38px; font-weight: 900; line-height: 1; }
+  .stat .l { font-size: 13px; font-weight: 800; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  .stat.big { background: var(--grass-light); } .stat.big .n { color: #1f6a35; }
+  .stat.fam .n { color: var(--blue); }
+  .stat.no .n { color: var(--red); }
+  .note { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab { background: #fff; color: var(--navy); border: 2px solid #d9dee4; padding: 8px 14px; font-size: 14px; }
+  .tab.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .row { background: #fff; border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; display: flex; gap: 12px; align-items: center; border-left: 6px solid var(--grass); box-shadow: 0 1px 6px rgba(18,53,91,.07); }
+  .row.no { border-left-color: var(--red); }
+  .row .who { flex: 1; min-width: 0; }
+  .row .nm { font-weight: 800; font-size: 16px; overflow-wrap: anywhere; }
+  .row .meta { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+  .badge { font-weight: 900; font-size: 15px; border-radius: 999px; padding: 6px 12px; white-space: nowrap; background: var(--grass-light); color: #1f6a35; }
+  .row.no .badge { background: var(--red-light); color: var(--red); }
+  .empty { text-align: center; color: var(--muted); padding: 30px 0; }
+  .hidden { display: none; }
+  .stamp { font-size: 13px; color: var(--muted); margin-top: 18px; text-align: center; }
+</style>
+</head>
+<body>
+
+<div id="login-view" class="login">
+  <h1>Party Admin</h1>
+  <div class="sub">Nolan's 7th Birthday Park Day</div>
+  <form id="login-form">
+    <input id="passcode" type="password" placeholder="Passcode" autocomplete="current-password" autofocus>
+    <button type="submit" id="login-btn">Sign in</button>
+  </form>
+  <div class="err" id="login-err"></div>
+</div>
+
+<div id="dash-view" class="wrap hidden">
+  <div class="top">
+    <div>
+      <h1>🎂 Nolan's Party Admin</h1>
+      <div class="sub">Sunday, December 20th, 2026 at Shark River Park</div>
+    </div>
+    <div class="btns">
+      <button class="ghost" id="refresh-btn">Refresh</button>
+      <button class="ghost" id="signout-btn">Sign out</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat big"><div class="n" id="s-people">0</div><div class="l">People coming</div></div>
+    <div class="stat fam"><div class="n" id="s-fam">0</div><div class="l">Families yes</div></div>
+    <div class="stat no"><div class="n" id="s-no">0</div><div class="l">Families no</div></div>
+  </div>
+  <div class="note">Headcount comes from the guest number each family picks on the RSVP form. The form does not split kids from adults. A Maybe is not recorded and counts as a No.</div>
+
+  <div class="tabs">
+    <button class="tab on" data-f="all">All</button>
+    <button class="tab" data-f="Yes">Attending</button>
+    <button class="tab" data-f="No">Not attending</button>
+  </div>
+  <div id="list"></div>
+  <div class="stamp" id="stamp"></div>
+</div>
+
+<script>
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyVFMomrMhGFNkTl8sDCekfJzdtnAzLtdIUP_iBu4Xc1eaA9C0HsgQGgH76ilzeIWiw/exec';
+  const KEY = 'nolanAdminPass';
+  let data = [];
+  let filter = 'all';
+
+  const $ = id => document.getElementById(id);
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  async function load(pass) {
+    const qs = new URLSearchParams({ action: 'admin', passcode: pass }).toString();
+    const res = await fetch(APPS_SCRIPT_URL + '?' + qs);
+    return res.json();
+  }
+
+  function render() {
+    const yes = data.filter(r => r.going === 'Yes');
+    const no = data.filter(r => r.going === 'No');
+    $('s-people').textContent = yes.reduce((a, r) => a + r.guests, 0);
+    $('s-fam').textContent = yes.length;
+    $('s-no').textContent = no.length;
+
+    const rows = data
+      .filter(r => filter === 'all' || r.going === filter)
+      .slice()
+      .sort((a, b) => (a.going === b.going ? a.names.localeCompare(b.names) : a.going === 'Yes' ? -1 : 1));
+
+    $('list').innerHTML = rows.length ? rows.map(r => {
+      const when = r.timestamp ? new Date(r.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+      const meta = [r.email, when && 'RSVP ' + when].filter(Boolean).join(' · ');
+      const badge = r.going === 'Yes' ? r.guests + (r.guests === 1 ? ' person' : ' people') : 'Not coming';
+      return '<div class="row ' + (r.going === 'No' ? 'no' : '') + '"><div class="who"><div class="nm">' + esc(r.names) +
+        '</div><div class="meta">' + esc(meta) + '</div></div><div class="badge">' + esc(badge) + '</div></div>';
+    }).join('') : '<div class="empty">No RSVPs here yet.</div>';
+
+    $('stamp').textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  }
+
+  async function refresh(pass, fromLogin) {
+    const btn = fromLogin ? $('login-btn') : $('refresh-btn');
+    btn.disabled = true;
+    try {
+      const out = await load(pass);
+      if (!out.success) throw new Error(out.error || 'Could not load');
+      data = out.rsvps;
+      sessionStorage.setItem(KEY, pass);
+      $('login-view').classList.add('hidden');
+      $('dash-view').classList.remove('hidden');
+      render();
+    } catch (e) {
+      if (fromLogin) {
+        $('login-err').textContent = e.message === 'Failed to fetch' ? 'Could not reach the server. Try again.' : e.message;
+      } else {
+        signOut();
+        $('login-err').textContent = e.message;
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function signOut() {
+    sessionStorage.removeItem(KEY);
+    data = [];
+    $('dash-view').classList.add('hidden');
+    $('login-view').classList.remove('hidden');
+    $('passcode').value = '';
+    $('login-err').textContent = '';
+  }
+
+  $('login-form').addEventListener('submit', e => {
+    e.preventDefault();
+    $('login-err').textContent = '';
+    const p = $('passcode').value;
+    if (p) refresh(p, true);
+  });
+  $('refresh-btn').addEventListener('click', () => refresh(sessionStorage.getItem(KEY) || '', false));
+  $('signout-btn').addEventListener('click', signOut);
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    filter = t.dataset.f;
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
+    render();
+  }));
+
+  const saved = sessionStorage.getItem(KEY);
+  if (saved) refresh(saved, true);
+</script>
+</body>
+</html>
